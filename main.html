@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #1a1a1a;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --text: #f0f0f0;
+    --muted: #888;
+    --accent: #e8ff6a;
+    --accent2: #c8e050;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  ::selection { background: var(--accent); color: #000; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 14px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 8rem;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    font-size: 13px;
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    border: 1px solid var(--accent);
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: var(--accent2); border-color: var(--accent2); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+  }
+  .btn-outline:hover { border-color: var(--text); }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+  .section-line {
+    flex: 1; height: 1px;
+    background: var(--border);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 1rem;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+  .about-text p span { color: var(--text); }
+
+  .about-info { display: flex; flex-direction: column; gap: 1px; }
+  .info-row {
+    display: flex; justify-content: space-between;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .info-label { color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; }
+  .info-val { color: var(--text); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .skill-card {
+    background: var(--bg);
+    padding: 1.5rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--bg3); }
+
+  .skill-category {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-tag {
+    padding: 4px 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .skill-tag:hover { color: var(--text); border-color: var(--muted); }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+
+  .project-item {
+    background: var(--bg);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .project-item:hover { background: var(--bg3); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.06em;
+  }
+  .project-name {
+    font-size: 1.1rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+  .project-desc { font-size: 13px; color: var(--muted); max-width: 480px; }
+  .project-tags { display: flex; gap: 6px; margin-top: 1rem; flex-wrap: wrap; }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--border2);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .project-arrow {
+    font-size: 1.2rem;
+    color: var(--muted);
+    transition: transform 0.2s, color 0.2s;
+    margin-top: 4px;
+  }
+  .project-item:hover .project-arrow { transform: translate(3px,-3px); color: var(--accent); }
+
+  /* CONTACT */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-lead {
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .contact-lead em { font-style: normal; color: var(--accent); }
+  .contact-sub { color: var(--muted); font-size: 14px; max-width: 320px; line-height: 1.8; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--text); }
+  .contact-link:hover .cl-arrow { color: var(--accent); }
+  .cl-arrow { transition: transform 0.2s, color 0.2s; }
+  .contact-link:hover .cl-arrow { transform: translate(3px,-3px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 680px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">_dev.portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#about">haqimda</a></li>
+    <li><a href="#skills">ko'nikmalar</a></li>
+    <li><a href="#projects">loyihalar</a></li>
+    <li><a href="#contact">bog'lanish</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="position:relative;">
+  <div class="hero-tag fade-in">Full-Stack Developer</div>
+  <h1 class="hero-name fade-in" style="transition-delay:0.1s">
+    Salom, men<br><em>Asilbek</em><br>Rahimov
+  </h1>
+  <p class="hero-desc fade-in" style="transition-delay:0.2s">
+    Zamonaviy veb-ilovalar yarataman — foydalanuvchi tajribasiga va toza kodga e'tibor qarataman.
+  </p>
+  <div class="hero-cta fade-in" style="transition-delay:0.3s">
+    <a href="#projects" class="btn btn-primary">Loyihalarni ko'rish →</a>
+    <a href="#contact" class="btn btn-outline">Bog'lanish</a>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header fade-in">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Haqimda</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>Men <span>Asilbek Rahimov</span> — Toshkent shahrida istiqomat qiluvchi full-stack dasturchiман.</p>
+      <p>3 yildan ortiq tajribaga ega bo'lib, asosan <span>React, Node.js</span> va <span>PostgreSQL</span> texnologiyalarida ixtisoslashganman.</p>
+      <p>Har bir loyihaga <span>sifat, oddiylik</span> va foydalanuvchi nuqtai nazaridan yondashaman. Muammolarni kreativ va samarali yo'llar bilan hal qilishdan zavqlanaman.</p>
+    </div>
+    <div class="about-info fade-in" style="transition-delay:0.1s">
+      <div class="info-row">
+        <span class="info-label">joylashuv</span>
+        <span class="info-val">Toshkent, O'zbekiston</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">tajriba</span>
+        <span class="info-val">3+ yil</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">holat</span>
+        <span class="info-val" style="color:#b8f7a0">● Ochiq ish uchun</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">ta'lim</span>
+        <span class="info-val">TATU, Kompyuter Fanlari</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">til</span>
+        <span class="info-val">O'zbek, Rus, Ingliz</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header fade-in">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Ko'nikmalar</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-category">Frontend</div>
+      <div class="skill-list">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Next.js</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Tailwind CSS</span>
+        <span class="skill-tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Backend</div>
+      <div class="skill-list">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express</span>
+        <span class="skill-tag">NestJS</span>
+        <span class="skill-tag">REST API</span>
+        <span class="skill-tag">GraphQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">Ma'lumotlar bazasi</div>
+      <div class="skill-list">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MongoDB</span>
+        <span class="skill-tag">Redis</span>
+        <span class="skill-tag">Prisma</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-category">DevOps & Boshqalar</div>
+      <div class="skill-list">
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">AWS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header fade-in">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Loyihalar</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-list fade-in">
+
+    <a href="#" class="project-item">
+      <div>
+        <div class="project-num">001</div>
+        <div class="project-name">E-Commerce Platform</div>
+        <div class="project-desc">To'liq funksional onlayn do'kon — mahsulot boshqaruvi, to'lov tizimi va real-time inventar nazorati bilan.</div>
+        <div class="project-tags">
+          <span class="project-tag">Next.js</span>
+          <span class="project-tag">Node.js</span>
+          <span class="project-tag">PostgreSQL</span>
+          <span class="project-tag">Stripe</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item">
+      <div>
+        <div class="project-num">002</div>
+        <div class="project-name">Task Management App</div>
+        <div class="project-desc">Jamoalar uchun real-time hamkorlik vositasi — vazifalar, loyihalar va bildirishnomalar bilan.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">Socket.io</span>
+          <span class="project-tag">MongoDB</span>
+          <span class="project-tag">Redis</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item">
+      <div>
+        <div class="project-num">003</div>
+        <div class="project-name">AI Content Generator</div>
+        <div class="project-desc">OpenAI API integratsiyasi orqali marketing matni, blog postlar va ijtimoiy media kontentini yaratish platformasi.</div>
+        <div class="project-tags">
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">OpenAI</span>
+          <span class="project-tag">NestJS</span>
+          <span class="project-tag">Docker</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+    <a href="#" class="project-item">
+      <div>
+        <div class="project-num">004</div>
+        <div class="project-name">Analytics Dashboard</div>
+        <div class="project-desc">Biznes uchun real-time ma'lumotlar vizualizatsiyasi — grafika, jadvallar va eksport funksiyalari.</div>
+        <div class="project-tags">
+          <span class="project-tag">React</span>
+          <span class="project-tag">D3.js</span>
+          <span class="project-tag">GraphQL</span>
+          <span class="project-tag">AWS</span>
+        </div>
+      </div>
+      <span class="project-arrow">↗</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header fade-in">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Bog'lanish</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div class="fade-in">
+      <h3 class="contact-lead">Birga ishlaylik, <em>aloqaga chiqing</em></h3>
+      <p class="contact-sub">Yangi loyiha, hamkorlik yoki shunchaki salomlashmoqchimisiz — xabar yuboring!</p>
+    </div>
+    <div class="contact-links fade-in" style="transition-delay:0.1s">
+      <a href="mailto:asilbek@example.com" class="contact-link">
+        <span>asilbek@example.com</span>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a href="https://t.me/asilbek_dev" class="contact-link">
+        <span>Telegram</span>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a href="https://github.com/asilbek-dev" class="contact-link">
+        <span>GitHub</span>
+        <span class="cl-arrow">↗</span>
+      </a>
+      <a href="https://linkedin.com/in/asilbek-rahimov" class="contact-link">
+        <span>LinkedIn</span>
+        <span class="cl-arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Asilbek Rahimov</span>
+  <span>Toshkent, O'zbekiston</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('#hero .fade-in').forEach(el => el.classList.add('visible'));
+  }, 100);
+</script>
+</body>
+</html>
